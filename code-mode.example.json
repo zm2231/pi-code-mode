@@ -1,0 +1,466 @@
+{
+  "direct": [
+    "read",
+    "write",
+    "edit",
+    "bash",
+    "code_execution"
+  ],
+  "hot": [
+    "gitnexus_detect_changes",
+    "gitnexus_impact",
+    "memory_read",
+    "memory_write",
+    "process",
+    "td",
+    "workon"
+  ],
+  "groups": {
+    "code-intel": {
+      "tools": [
+        "axon.*",
+        "gitnexus.*",
+        "gitnexus_*",
+        "kotadb.*",
+        "codanna.*",
+        "kota_*"
+      ],
+      "profiles": [
+        "code",
+        "debug"
+      ],
+      "description": "Code analysis, impact, symbol search, dependency graphs, git change detection",
+      "useFor": [
+        "blast radius before editing",
+        "understand execution flow",
+        "find callers and dependencies",
+        "verify git change scope"
+      ],
+      "firstSteps": [
+        "gitnexus_impact",
+        "gitnexus_detect_changes"
+      ],
+      "playbooks": [
+        "pr-review",
+        "new-extension"
+      ],
+      "queryPatterns": [
+        "blast radius",
+        "execution flow",
+        "caller",
+        "dependenc",
+        "what changed"
+      ]
+    },
+    "tasking": {
+      "tools": [
+        "td",
+        "cron",
+        "process",
+        "jobs"
+      ],
+      "profiles": [
+        "code",
+        "orchestrate"
+      ],
+      "description": "Task tracking, scheduling, background processes, telemetry",
+      "useFor": [
+        "create and track work",
+        "run long-lived processes",
+        "check task status and handoffs"
+      ],
+      "firstSteps": [
+        "td",
+        "process"
+      ],
+      "playbooks": [
+        "daily"
+      ],
+      "queryPatterns": [
+        "task",
+        "ticket",
+        "worktree",
+        "background process",
+        "handoff"
+      ]
+    },
+    "project": {
+      "tools": [
+        "workon",
+        "projects",
+        "project_init",
+        "register_repo"
+      ],
+      "profiles": [
+        "*"
+      ],
+      "description": "Project switching, discovery, initialization, registration",
+      "useFor": [
+        "switch into a repo",
+        "load project context",
+        "initialize or register a project"
+      ],
+      "firstSteps": [
+        "workon",
+        "project_init"
+      ],
+      "queryPatterns": [
+        "switch project",
+        "open repo",
+        "project context",
+        "initialize project"
+      ]
+    },
+    "memory": {
+      "tools": [
+        "memory_*",
+        "episodic_*",
+        "leann.leann_search"
+      ],
+      "profiles": [
+        "*"
+      ],
+      "description": "Long-term memory, daily logs, episodic recall, LEANN semantic search",
+      "useFor": [
+        "remember decisions for later",
+        "recall past sessions",
+        "review saved notes"
+      ],
+      "firstSteps": [
+        "memory_read",
+        "memory_write"
+      ],
+      "playbooks": [
+        "daily",
+        "weekly-review"
+      ],
+      "queryPatterns": [
+        "remember",
+        "recall",
+        "previous session",
+        "saved note"
+      ]
+    },
+    "notion": {
+      "tools": [
+        "notion.*"
+      ],
+      "profiles": [
+        "orchestrate"
+      ],
+      "description": "Notion workspace: pages, databases, search, agents"
+    },
+    "automation": {
+      "tools": [
+        "peekaboo.*",
+        "trigger.*"
+      ],
+      "profiles": [
+        "orchestrate"
+      ],
+      "description": "macOS automation, screenshots, browser control"
+    },
+    "web": {
+      "tools": [
+        "open_websearch.*",
+        "context7.*"
+      ],
+      "profiles": [
+        "*"
+      ],
+      "description": "Web search and library docs"
+    },
+    "agents": {
+      "tools": [
+        "subagent",
+        "pi_messenger",
+        "interactive_shell"
+      ],
+      "profiles": [
+        "code",
+        "orchestrate"
+      ],
+      "description": "Multi-agent coordination, delegation, interactive shells",
+      "useFor": [
+        "delegate work to another agent",
+        "coordinate multi-agent execution",
+        "launch interactive coding CLIs"
+      ],
+      "firstSteps": [
+        "pi_messenger",
+        "subagent"
+      ],
+      "playbooks": [
+        "orchestrate"
+      ],
+      "queryPatterns": [
+        "delegate",
+        "multi-agent",
+        "parallelize",
+        "coordinate agents"
+      ]
+    },
+    "utilities": {
+      "tools": [
+        "fetch_url",
+        "web_search",
+        "web_research",
+        "crm",
+        "calendar",
+        "gmail",
+        "google_gmail",
+        "google_calendar",
+        "google_drive",
+        "google_contacts",
+        "google_tasks",
+        "google_docs",
+        "google_sheets",
+        "plannotator_submit_plan",
+        "mcporter",
+        "obsidian"
+      ],
+      "profiles": [
+        "*"
+      ],
+      "description": "Cross-repo utility tools — the shed. Available globally, activate per-repo via .pi/code-mode.json hot list when needed",
+      "useFor": [
+        "general utility work across repos",
+        "calendar, crm, google, and fetch helpers",
+        "one-off external integrations"
+      ],
+      "firstSteps": [
+        "fetch_url",
+        "crm"
+      ],
+      "queryPatterns": [
+        "calendar",
+        "crm",
+        "google",
+        "fetch url"
+      ]
+    }
+  },
+  "disabled": [
+    "drift.*",
+    "mysql_server.*",
+    "kg2.*",
+    "momo.*"
+  ],
+  "include": {
+    "notion": [
+      "notion_get_markdown",
+      "notion_create_page",
+      "notion_query_database",
+      "notion_hybrid_search",
+      "notion_create_database_item",
+      "notion_append_markdown",
+      "notion_list_databases",
+      "notion_index_status"
+    ],
+    "nexus": [
+      "get_tool_catalog",
+      "learn_tools"
+    ]
+  },
+  "gates": {
+    "git push": {
+      "requires": [
+        "codex-review"
+      ],
+      "scope": "non-trunk-branches",
+      "override": "/reviewed",
+      "message": "Run codex review before pushing to a PR branch."
+    }
+  },
+  "toolMetadata": {
+    "gitnexus_impact": {
+      "interactionMode": "analysis",
+      "keywords": [
+        "blast radius",
+        "impact",
+        "what breaks",
+        "dependents"
+      ],
+      "useCases": [
+        "understand downstream impact before editing",
+        "analyze what callers are affected"
+      ],
+      "outputs": [
+        "impact graph",
+        "affected callers"
+      ],
+      "relatedGroups": [
+        "code-intel"
+      ],
+      "relatedPlaybooks": [
+        "pr-review",
+        "new-extension"
+      ],
+      "autoRunnable": false
+    },
+    "gitnexus_detect_changes": {
+      "interactionMode": "analysis",
+      "keywords": [
+        "what changed",
+        "git diff",
+        "scope check",
+        "modified files"
+      ],
+      "useCases": [
+        "verify changed scope before review or push"
+      ],
+      "outputs": [
+        "changed symbols",
+        "affected flows"
+      ],
+      "relatedGroups": [
+        "code-intel"
+      ],
+      "relatedPlaybooks": [
+        "pr-review"
+      ],
+      "autoRunnable": true
+    },
+    "td": {
+      "interactionMode": "execution",
+      "keywords": [
+        "task",
+        "ticket",
+        "backlog",
+        "handoff"
+      ],
+      "useCases": [
+        "create or track work",
+        "record progress and review state"
+      ],
+      "outputs": [
+        "task state",
+        "handoff record"
+      ],
+      "relatedGroups": [
+        "tasking"
+      ],
+      "relatedPlaybooks": [
+        "daily"
+      ],
+      "autoRunnable": false
+    },
+    "workon": {
+      "interactionMode": "execution",
+      "keywords": [
+        "switch project",
+        "load repo context",
+        "change repo"
+      ],
+      "useCases": [
+        "move into another project",
+        "load AGENTS and recent git context"
+      ],
+      "outputs": [
+        "project summary"
+      ],
+      "relatedGroups": [
+        "project"
+      ],
+      "autoRunnable": false
+    },
+    "memory_read": {
+      "interactionMode": "lookup",
+      "keywords": [
+        "recall",
+        "memory",
+        "what did I save"
+      ],
+      "useCases": [
+        "read stored notes or prior context"
+      ],
+      "outputs": [
+        "saved memories"
+      ],
+      "relatedGroups": [
+        "memory"
+      ],
+      "autoRunnable": false
+    },
+    "memory_write": {
+      "interactionMode": "execution",
+      "keywords": [
+        "remember this",
+        "save note",
+        "store fact"
+      ],
+      "useCases": [
+        "persist decisions or facts for later"
+      ],
+      "outputs": [
+        "saved memory entry"
+      ],
+      "relatedGroups": [
+        "memory"
+      ],
+      "relatedPlaybooks": [
+        "daily",
+        "weekly-review"
+      ],
+      "autoRunnable": false
+    },
+    "process": {
+      "interactionMode": "execution",
+      "keywords": [
+        "background process",
+        "start server",
+        "check logs"
+      ],
+      "useCases": [
+        "run and monitor long-lived processes"
+      ],
+      "outputs": [
+        "process status",
+        "logs"
+      ],
+      "relatedGroups": [
+        "tasking"
+      ],
+      "autoRunnable": false
+    },
+    "pi_messenger": {
+      "interactionMode": "execution",
+      "keywords": [
+        "message agent",
+        "delegate",
+        "coordinate agent"
+      ],
+      "useCases": [
+        "coordinate work with another agent"
+      ],
+      "outputs": [
+        "agent message",
+        "mesh status"
+      ],
+      "relatedGroups": [
+        "agents"
+      ],
+      "relatedPlaybooks": [
+        "orchestrate"
+      ],
+      "autoRunnable": false
+    }
+  },
+  "semanticEnrichment": {
+    "memory_write": "remember for later, save note, store fact, keep, jot down, write down, log this",
+    "memory_read": "recall saved notes, load memory, read what was stored, what did I save",
+    "episodic_memory_search": "recall past conversations, search session history, what did we discuss, previous sessions",
+    "episodic_memory_show": "show full conversation, read past session, view transcript",
+    "code_execution": "run python, execute script, run code, compute, evaluate expression, jupyter",
+    "bash": "run shell command, terminal, execute command, cli, grep, find files",
+    "td": "task management, create issue, track work, todos, bugs, tickets, backlog, list tasks, list open tasks, show tasks, view work items, pending issues, what's open",
+    "workon": "switch project, change project, open repo, project context",
+    "gitnexus_impact": "blast radius, what breaks, dependents, upstream callers, impact analysis",
+    "gitnexus_detect_changes": "what changed in git, diff, modified files, unstaged changes, git status",
+    "gitnexus_list_repos": "list repos, indexed repositories, which repos, all repos",
+    "interactive_shell": "delegate to agent, spawn agent, claude code, codex, gemini cli, run agent"
+  },
+  "enrichment": {
+    "obsidian": "Read/write/search Obsidian vault notes, daily notes, templates, frontmatter. Cadence vault at /Users/zain/Documents/cadence"
+  }
+}
